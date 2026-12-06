@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PkgLedger — Open Agentic Supply-Chain &amp; License Clearance Desk</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./components/pkg-clearance-badge.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="brand-mark">PL</div>
+        <div>
+          <h1>PkgLedger</h1>
+          <p class="subtitle">Zero-Backend Open Agentic Supply-Chain CVE, SPDX License &amp; SHA-256 Receipt Desk</p>
+        </div>
+      </div>
+      <div class="spec-pills">
+        <a class="spec-pill" href="./agent-manifest.json">agent-manifest.json</a>
+        <a class="spec-pill" href="./pkg_ledger.network.json">pkg_ledger.network.json</a>
+        <a class="spec-pill" href="./.well-known/nsdeploy-agent.json">nsdeploy-agent.json</a>
+        <a class="spec-pill" href="#assistant">Ask PkgLedger Agent</a>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Clearance summary">
+      <div class="kpi-card">
+        <div class="kpi-label">Gate Verdict</div>
+        <div id="kpi-verdict" class="kpi-value verdict-ready">READY</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Compliance Score</div>
+        <div id="kpi-score" class="kpi-value">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">OSV Advisories</div>
+        <div id="kpi-vulns" class="kpi-value">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Sealed SHA-256 Receipts</div>
+        <div id="kpi-receipts" class="kpi-value">0</div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card" aria-labelledby="scanner-heading">
+        <h2 id="scanner-heading">1. Dependency Manifest &amp; Policy Gate</h2>
+        <label for="preset-select">Sample Manifest Presets</label>
+        <select id="preset-select">
+          <option value="js-vulnerable">Node.js Legacy Stack (CVE + Fixes)</option>
+          <option value="py-ml-stack">Python ML API (PyPI OSV Scan)</option>
+          <option value="clean-modern">Clean Modern Edge Stack (PASS)</option>
+          <option value="custom">Custom Manifest</option>
+        </select>
+
+        <label for="manifest-input">package.json, requirements.txt, or ecosystem:pkg@ver</label>
+        <textarea id="manifest-input" spellcheck="false"></textarea>
+
+        <div class="policy-row">
+          <div>
+            <label for="target-license">Target Project License</label>
+            <select id="target-license">
+              <option value="MIT">MIT</option>
+              <option value="Apache-2.0">Apache-2.0</option>
+              <option value="BSD-3-Clause">BSD-3-Clause</option>
+              <option value="GPL-3.0">GPL-3.0</option>
+              <option value="Internal-Only">Internal-Only</option>
+            </select>
+          </div>
+          <div>
+            <label for="strictness-select">Gate Strictness</label>
+            <select id="strictness-select">
+              <option value="standard">Standard (Block High/Critical)</option>
+              <option value="strict">Strict (Block Any CVE/Unknown)</option>
+              <option value="permissive">Permissive (Block Critical Only)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="scan-btn" class="btn-primary" type="button">Run Live OSV Scan</button>
+          <button id="demo-walkthrough-btn" type="button">Zero-Key Agent Walkthrough</button>
+        </div>
+        <div id="scan-status" class="status-line">Ready to query Google OSV.dev, npm Registry, and PyPI live in your browser.</div>
+        <div id="workspace-error" class="error-banner" role="alert"></div>
+        <div id="walkthrough-log" class="trace-log"></div>
+
+        <div class="unsupported-box" id="unsupported-note">
+          Scope limits: Inspects explicit packages in npm (registry.npmjs.org), PyPI (pypi.org), and OSV.dev directly in browser. Does not resolve transitive lockfiles on private registries, host a server database, publish packages, or sign SBOMs with private hardware keys.
+        </div>
+      </section>
+
+      <div>
+        <section class="card" aria-labelledby="results-heading">
+          <h2 id="results-heading">2. Live CVE, SPDX Compatibility &amp; Upgrade Path</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Package</th>
+                  <th>SPDX</th>
+                  <th>Status</th>
+                  <th>OSV Risk</th>
+                  <th>Advisories</th>
+                  <th>Remediation / Notes</th>
+                </tr>
+              </thead>
+              <tbody id="results-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="seal-heading">
+          <h2 id="seal-heading">3. Seal &amp; Verify SHA-256 Clearance Receipt</h2>
+          <div class="policy-row">
+            <div>
+              <label for="seal-signoff">Reviewer Name / Handle</label>
+              <input id="seal-signoff" type="text" placeholder="e.g. Rmy4x / Release Lead" value="Release Reviewer" />
+            </div>
+            <div>
+              <label for="seal-note">Release Note (Optional)</label>
+              <input id="seal-note" type="text" placeholder="e.g. Pre-release check" />
+            </div>
+          </div>
+          <div class="btn-row">
+            <button id="seal-btn" class="btn-seal" type="button" disabled>Seal SHA-256 Receipt</button>
+            <button id="load-latest-btn" type="button">Load Latest into Verifier</button>
+            <button id="tamper-test-btn" type="button">Simulate Tamper Test</button>
+          </div>
+          <div id="receipts-list" style="margin-top: 12px;"></div>
+
+          <label for="verify-input">Receipt Integrity Verifier (Web Crypto SHA-256)</label>
+          <textarea id="verify-input" style="min-height: 110px;" placeholder="Paste any PkgLedger receipt JSON to verify its canonical SHA-256 digest..."></textarea>
+          <div class="btn-row">
+            <button id="verify-btn" type="button">Verify SHA-256 Integrity</button>
+          </div>
+          <div id="verify-result"></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="card" aria-labelledby="eco-heading">
+      <h2 id="eco-heading">4. Open Agentic Architecture &amp; Community Reusable Components</h2>
+      <p class="muted">Live 3-agent browser topology backed by <code>pkg_ledger.network.json</code>, public cross-origin read bridge (<code>bridge/bridge-actions.js</code>), optional peer security delegation to <strong>Open Agentic Guard</strong>, and the standalone <code>&lt;pkg-clearance-badge&gt;</code> Web Component:</p>
+      <div class="topology">
+        <div class="agent-node">
+          <strong>1. clearance_coordinator (Front Agent)</strong>
+          <span>Parses manifests, orchestrates vulnerability &amp; license specialists, and gates SHA-256 receipt sealing behind visitor confirmation.</span>
+        </div>
+        <div class="agent-node">
+          <strong>2. vuln_scout (OSV Specialist)</strong>
+          <span>Queries live Google OSV.dev advisories per ecosystem/version and isolates CVSS severity &amp; exact upgrade commands.</span>
+        </div>
+        <div class="agent-node">
+          <strong>3. license_arbiter (SPDX Specialist)</strong>
+          <span>Checks npm/PyPI licenses against MIT/Apache-2.0/BSD-3-Clause/GPL-3.0/Internal-Only policy matrices.</span>
+        </div>
+      </div>
+      <div class="badge-showcase">
+        <span class="muted">Live Embeddable Web Component:</span>
+        <pkg-clearance-badge ecosystem="npm" pkg="lodash" version="4.17.20" target-license="MIT"></pkg-clearance-badge>
+        <pkg-clearance-badge ecosystem="npm" pkg="hono" version="4.13.17" target-license="MIT"></pkg-clearance-badge>
+        <pkg-clearance-badge ecosystem="PyPI" pkg="requests" version="2.19.1" target-license="Apache-2.0"></pkg-clearance-badge>
+      </div>
+    </section>
+
+    <section id="assistant" class="card assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask PkgLedger (Open Agentic Web Runtime · BYOK)</h2>
+      <p class="muted">Inspect live CVEs, check SPDX license compatibility, remediate manifests, or seal verified SHA-256 clearance receipts using your own LLM API key.</p>
+      <p class="assistant-note muted">Your messages and workspace dependency data go only to the LLM provider you configure below. Sealing an immutable clearance receipt always opens a confirmation dialog first.</p>
+      <p id="assistant-status" role="status" class="status-line">Connecting the assistant… If this message stays, the assistant could not load. You can still use the scanner above directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

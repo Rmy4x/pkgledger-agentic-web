@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "pkg_ledger",
+  "front_man": "clearance_coordinator",
+  "available": false,
+  "reason": "Static browser bundle; public bridge actions are exposed via bridge/action-bridge.html."
+}

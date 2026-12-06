@@ -1,0 +1,89 @@
+{
+  "brand": "PkgLedger Supply-Chain Assistant",
+  "networks": [
+    {
+      "name": "pkg_ledger",
+      "front_man": "clearance_coordinator",
+      "hocon": "./pkg_ledger.network.json",
+      "description": "Scan npm and PyPI dependencies against Google OSV.dev, check SPDX license compatibility, and seal SHA-256 clearance receipts.",
+      "tags": [
+        "agentified-website",
+        "supply-chain-security",
+        "osv-dev",
+        "spdx",
+        "web-crypto"
+      ],
+      "sample_queries": [
+        "Scan the current package.json manifest and show me all CVEs and exact upgrade commands.",
+        "Switch the target project license to Apache-2.0, load the Python ML preset, and scan it.",
+        "Check if lodash@4.17.20 is safe and compatible with MIT, then seal a SHA-256 receipt under reviewer Rmy4x.",
+        "Can you publish a patched package version to npm or check private internal company registries?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://xgbtxy.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Runs local PkgLedger actions and optionally delegates untrusted context verification to Open Agentic Guard after visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pkg_ledger",
+    "front_man": "clearance_coordinator",
+    "available": false,
+    "reason": "Static browser bundle; public bridge actions are exposed via bridge/action-bridge.html."
+  },
+  "theme": {
+    "primary": "#0891b2"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pkg_ledger",
+        "front_man": "clearance_coordinator",
+        "aliases": [
+          "pkg_ledger",
+          "clearance_coordinator",
+          "PkgLedger"
+        ],
+        "url": "pkg_ledger"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_workspace_state",
+      "load_manifest_preset",
+      "set_policy_config",
+      "scan_package_osv",
+      "inspect_package_license",
+      "run_full_clearance_scan",
+      "verify_clearance_receipt",
+      "seal_clearance_receipt"
+    ]
+  }
+}

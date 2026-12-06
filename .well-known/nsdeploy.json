@@ -1,0 +1,19 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pkg_ledger",
+      "front_man": "clearance_coordinator",
+      "aliases": [
+        "pkg_ledger",
+        "clearance_coordinator",
+        "PkgLedger"
+      ],
+      "url": "pkg_ledger"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
